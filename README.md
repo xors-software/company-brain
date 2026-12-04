@@ -7,6 +7,7 @@ General-purpose agent skills in the [Agent Skills](https://agentskills.io/specif
 - `basic-code-review/`: review a pull request and report only high-confidence issues.
 - `adversarial-code-review/`: attack a change and try to prove it wrong, with numbered findings and a merge verdict.
 - `ship-loop/`: take an issue and deliver a CI-green pull request without waiting to be nudged.
+- `threat-model/`: write a threat model with code evidence and ranked fixes before an application goes to production.
 - `refactor-to-target/`: shrink a branch to a net-line target while keeping or improving its behavior.
 - `writing-concept-notes/`: compress a raw idea into a one-page concept note before specification.
 - `writing-executable-specifications/`: write an implementation-grade specification with test vectors, conformance levels, and named invariants.
