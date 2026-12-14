@@ -1,0 +1,11 @@
+{
+  "name": "company-brain",
+  "version": "0.1.0",
+  "description": "General-purpose agent skills: code review, shipping, threat models, specifications, and writing.",
+  "author": {
+    "name": "XORS Software"
+  },
+  "homepage": "https://github.com/xors-software/company-brain",
+  "repository": "https://github.com/xors-software/company-brain",
+  "license": "MIT"
+}

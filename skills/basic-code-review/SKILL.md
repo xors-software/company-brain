@@ -1,6 +1,6 @@
 ---
 name: basic-code-review
-description: "Review a pull request and report only high-confidence issues. Use when asked to review a PR, code review a change, take a look at a diff, or give a second pass before merge — the 'Basic Code Review' preset routes here. Grades the change against repo guidance, obvious bugs, and git history. It does NOT attack the change; for 'tear this apart', 'red-team this', or 'try to break it', use adversarial-code-review instead."
+description: "Review a pull request and report only high-confidence issues. Use when asked to review a PR, code review a change, take a look at a diff, or give a second pass before merge. Grades the change against repo guidance, obvious bugs, and git history. It does NOT attack the change; for 'tear this apart', 'red-team this', or 'try to break it', use adversarial-code-review instead."
 metadata:
   tags: "code-review pull-request github quality confidence-scoring"
 ---
@@ -11,7 +11,7 @@ metadata:
 
 Review a pull request through five fixed lenses, score every candidate issue for confidence, and report only what survives a high bar. The goal is a short, trustworthy review — a senior engineer's pass, not a lint dump. Findings you post must be real, cited, and worth the author's time.
 
-Run the lenses as **sequential passes yourself**. Do not depend on spawning subagents: in Valet, the `task` tool is unavailable inside child sessions, and this skill must work at any session depth.
+Run the lenses as **sequential passes yourself**. Do not depend on spawning subagents: some agent platforms do not allow them inside child sessions, and this skill must work at any session depth.
 
 ## Procedure
 
@@ -19,7 +19,7 @@ Work through these steps in order. Make a todo list from them first.
 
 ### 1. Eligibility check
 
-Do not review if the PR is (a) closed, (b) a draft, (c) not in need of review (automated PRs like dependency bumps, or trivially obvious changes), or (d) already reviewed by you and unchanged since. Fetch state with the GitHub plugin's `inspect_pull_request` (includes files, comments, and check runs) or `gh pr view`. If ineligible, stop and say why.
+Do not review if the PR is (a) closed, (b) a draft, (c) not in need of review (automated PRs like dependency bumps, or trivially obvious changes), or (d) already reviewed by you and unchanged since. Fetch state, including files, comments, and check runs, with `gh pr view` or your agent's GitHub tool. If ineligible, stop and say why.
 
 ### 2. Locate agent-instruction files
 
@@ -27,7 +27,7 @@ Find the repo's agent guidance: **`AGENTS.md` or `CLAUDE.md`, whichever the repo
 
 ### 3. Summarize the change
 
-Read the PR description and diff (`inspect_pull_request` with `includePatch`, or `gh pr diff`). Write a two-to-three-sentence summary of what the change does and why, so later passes judge findings against intent.
+Read the PR description and diff (`gh pr diff`, or your GitHub tool with the patch included). Write a two-to-three-sentence summary of what the change does and why, so later passes judge findings against intent.
 
 ### 4. Five review passes
 
@@ -59,7 +59,7 @@ Drop every issue scoring below 80. If nothing remains, the review reports no iss
 
 Repeat the step 1 check (the PR may have closed or changed while you worked). Then post the review on the PR:
 
-- **Preferred:** the GitHub plugin's `github.create_review` with `updateExisting: true`, so a re-run replaces your prior review instead of stacking a new one. Use `github.create_comment` when a plain comment fits better.
+- **Preferred:** a GitHub tool that can update your existing review, so a re-run replaces your prior review instead of stacking a new one. Use a plain comment when that fits better.
 - **Fallback:** `gh pr comment`.
 
 ## Review provenance
@@ -127,7 +127,7 @@ Code links must use the full 40-char commit SHA, literally, in the form `https:/
 
 ## Gotchas
 
-- The five lenses are passes *you* run sequentially. Do not spawn subagents for them; `task` is unavailable in Valet child sessions and the skill must work everywhere.
+- The five lenses are passes *you* run sequentially. Do not spawn subagents for them; some platforms do not allow subagents in child sessions, and the skill must work everywhere.
 - Do not build, typecheck, or run the test suite. This review is judgment on the diff; CI owns build signal.
 - "No issues found" beats a padded review. The 80-point bar is the point of the skill.
 

@@ -24,12 +24,12 @@ Fetch the issue with the Linear tools (`get_issue`, comments included) before to
 ## The loop
 
 1. **Claim it.** Move the issue to In Progress and assign yourself, so the board reflects reality while you work.
-2. **Isolate.** Branch off the integration branch using the issue's git branch name (Linear provides one; it also makes Linear auto-link the PR). When you have the `task` tool (top-level sessions only) and the work splits cleanly, a child session with its own `repo`/`branch` is the parallel option; otherwise one branch in one sandbox is the default.
+2. **Isolate.** Branch off the integration branch using the issue's git branch name (Linear provides one; it also makes Linear auto-link the PR). When your agent can start a subagent with its own repository and branch, and the work splits cleanly, that is the parallel option; otherwise one branch in one sandbox is the default.
 3. **Implement.** When a correction names one bad instance, sweep the repo for the whole class before continuing.
-4. **Validate in the background.** Run the project's canonical validation (e.g. the full test suite) as a long-running command — anything over 60s runs in job mode automatically — and keep working while it runs.
+4. **Validate in the background.** Run the project's canonical validation (e.g. the full test suite) as a background command, and keep working while it runs.
 5. **Adversarial review before hand-off.** Invoke the `adversarial-code-review` skill against your own change. Output numbered findings plus a merge-readiness verdict; fix what blocks.
-6. **Open the PR** with `create_pull_request` (or `gh pr create`), using the repo's PR template when one exists. Reference the issue identifier in the title or body so Linear links it.
-7. **Babysit CI.** Poll the PR's check runs (`inspect_pull_request` includes them, or `gh pr checks`) until every check concludes. A failing check is yours: read the failure log, distinguish your breakage from flakes or pre-existing failures, fix and push, and watch the next run. Re-run genuinely flaky checks once before investigating deeper. Do not report done, and do not ask for review, while CI is red or pending.
+6. **Open the PR** with `gh pr create` (or your GitHub tool), using the repo's PR template when one exists. Reference the issue identifier in the title or body so Linear links it.
+7. **Babysit CI.** Poll the PR's check runs (`gh pr checks`, or your GitHub tool) until every check concludes. A failing check is yours: read the failure log, distinguish your breakage from flakes or pre-existing failures, fix and push, and watch the next run. Re-run genuinely flaky checks once before investigating deeper. Do not report done, and do not ask for review, while CI is red or pending.
 8. **Watch for review comments** and handle them without being asked. Resolve threads only after the fix is pushed and verified.
 9. **Close the loop on the issue.** Comment on the Linear issue with the PR link, what shipped, and exact verification steps — a URL, a click path, or a paste-ready smoke prompt. Check every "done when" item; anything deliberately not done gets named there, not silently dropped. Move the issue to its review/done state per the team's flow.
 10. **Deliverable = observable behavior.** Exit code 0 is not "done". If the user says it does not work, they are right — check which checkout and process are actually serving before re-arguing.
@@ -40,7 +40,7 @@ Number findings and open questions so the reply can be "fix 1–4". "Fix what's 
 
 ## Momentum rules
 
-- Keep going until the pipeline completes; do not pause for permission mid-route. When an action genuinely requires sign-off, raise a single `ask_approval` gate with the decision framed, then resume the moment it resolves.
+- Keep going until the pipeline completes; do not pause for permission mid-route. When an action genuinely requires sign-off, raise a single approval request with the decision framed, then resume the moment it resolves.
 - Complexity tripwire: a wrapper, a fallback, or a third variant appearing means stop and propose the simple fix-forward version instead.
 - Answer a "why" question with the reason before taking any action.
 - Corrected twice on the same class of mistake → propose an AGENTS.md/CLAUDE.md or memory rule that captures it.

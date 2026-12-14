@@ -1,0 +1,16 @@
+{
+  "name": "company-brain",
+  "owner": {
+    "name": "XORS Software"
+  },
+  "metadata": {
+    "description": "General-purpose agent skills from XORS Software."
+  },
+  "plugins": [
+    {
+      "name": "company-brain",
+      "source": "./",
+      "description": "General-purpose agent skills: code review, shipping, threat models, specifications, and writing."
+    }
+  ]
+}

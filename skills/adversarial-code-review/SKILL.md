@@ -17,7 +17,7 @@ The output contract matters as much as the hunt: numbered findings so the author
 
 ### 1. Understand the change and its blast radius
 
-Read the PR description and full diff (`inspect_pull_request` with `includePatch`, or `gh pr diff`). Then read *around* the diff: the callers of changed functions, the consumers of changed data shapes, the config that gates the code path. The attack surface is the changed behavior, not the changed lines.
+Read the PR description and full diff (`gh pr diff`, or your GitHub tool with the patch included). Then read *around* the diff: the callers of changed functions, the consumers of changed data shapes, the config that gates the code path. The attack surface is the changed behavior, not the changed lines.
 
 ### 2. Attack through named lenses
 
@@ -73,7 +73,7 @@ Verdict: Merge after fixes — findings 1 and 2 block.
 Attacked but held: <lenses/scenarios that didn't break, one line each>
 ```
 
-Post to the PR with `github.create_review` (or `github.create_comment`); fall back to `gh pr comment`. When the review was requested conversationally rather than on a PR, report in the session instead. For every review posted to GitHub, append the `Review provenance` section and follow the posting-identity rules in `basic-code-review`.
+Post to the PR with your GitHub tool as a review (or a comment); fall back to `gh pr comment`. When the review was requested conversationally rather than on a PR, report in the session instead. For every review posted to GitHub, append the `Review provenance` section and follow the posting-identity rules in `basic-code-review`.
 
 ## Gotchas
 

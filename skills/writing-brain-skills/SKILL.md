@@ -9,7 +9,7 @@ metadata:
 
 ## Overview
 
-A skill is a folder an agent loads to perform a task: procedural knowledge, not a one-off answer. This skill teaches how to author one that conforms to the **Agent Skills** open format, so it works in any compatible agent (Claude Code, Codex, VS Code, Valet), not just one.
+A skill is a folder an agent loads to perform a task: procedural knowledge, not a one-off answer. This skill teaches how to author one that conforms to the **Agent Skills** open format, so it works in any compatible agent (Claude Code, Codex, VS Code, and others), not just one.
 
 This is the format standard. It links out for the exhaustive reference and keeps the working rules inline. Read the source docs once for depth:
 

@@ -1,6 +1,6 @@
 # company-brain
 
-General-purpose agent skills in the [Agent Skills](https://agentskills.io/specification) format. Each skill is one folder under `skills/` with a `SKILL.md`, so any agent that loads Agent Skills can use them. In Valet, add this repository as a skill source, and Valet syncs every `SKILL.md` it finds.
+General-purpose agent skills in the [Agent Skills](https://agentskills.io/specification) format, and a set of short principles for agents. Each skill is one folder under `skills/` with a `SKILL.md`, so any agent that loads Agent Skills can use it.
 
 ## Skills
 
@@ -14,17 +14,50 @@ General-purpose agent skills in the [Agent Skills](https://agentskills.io/specif
 - `writing-guidelines/`: write, rewrite, or audit human-facing prose, with a register guide, an AI-pattern catalog, and a linter.
 - `writing-brain-skills/`: the standard for writing, editing, and reviewing a skill in this repository.
 
+## Install
+
+### Claude Code, as a plugin
+
+Run these commands in Claude Code:
+
+```
+/plugin marketplace add xors-software/company-brain
+/plugin install company-brain@company-brain
+```
+
+The plugin installs all nine skills.
+
+### Claude Code, as personal skills
+
+Copy the skill folders into `~/.claude/skills/`:
+
+```bash
+git clone https://github.com/xors-software/company-brain.git
+mkdir -p ~/.claude/skills
+cp -R company-brain/skills/* ~/.claude/skills/
+```
+
+To use a skill in one project only, copy its folder into that project's `.claude/skills/` folder instead.
+
+### Other agents
+
+Any agent that loads Agent Skills can use these folders. Copy the folders under `skills/` to the folder where your agent reads skills. Your agent's documentation gives that path.
+
+An agent platform that syncs skill sources, such as Reeve, can add this repository as a source. It then syncs every `SKILL.md` it finds.
+
 ## Principles
 
-`.valet/memory/principles/` holds principles: short rules that guide open-ended work, such as "remove before you build" or "test what users can observe". In Valet, turn on the memories kind for this source. Valet then lists each principle in every assistant's prompt, and an agent reads one before it follows it. Many are adapted from [pstack](https://github.com/backnotprop/pstack) (MIT). See `.valet/README.md` for the format.
+`.valet/memory/principles/` holds principles: short rules that guide open-ended work, such as "remove before you build" or "test what users can observe". Each file is plain Markdown with frontmatter, so you can read them directly or give them to an agent. See `.valet/README.md` for the format.
 
-## Add a skill
+A platform that syncs memories from a source, such as Reeve, can list each principle in every assistant's prompt. An agent then reads a principle before it follows it.
 
-Read `skills/writing-brain-skills/SKILL.md` first. Then:
+Do not rename the `.valet/` folder. A running server reads principles from that path.
 
-1. Create `skills/<skill-name>/SKILL.md`. The `name` field must match the folder name.
-2. Validate the skill: `npx --yes skills-ref validate ./skills/<skill-name>`.
-3. Add the skill to the list above in the same pull request.
+Fourteen principles are adapted from [pstack](https://github.com/backnotprop/pstack) (MIT License, Copyright (c) 2026 Lauren Tan). Each adapted file names pstack in its `source` field.
+
+## Contribute
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, follow [SECURITY.md](SECURITY.md).
 
 ## License
 
