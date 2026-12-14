@@ -4,7 +4,7 @@
 
 Do not open a public issue for a security problem.
 
-Send an email to security@xors.xyz. Include:
+Report it privately on GitHub: open the repository's **Security** tab and select **Report a vulnerability**. Include:
 
 - the file or skill that has the problem
 - what an attacker or a misled agent can do
