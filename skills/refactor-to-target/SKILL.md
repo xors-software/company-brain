@@ -9,7 +9,7 @@ description: >
   Always invoke before marking PR work complete or saying a PR is ready for review.
 metadata:
   version: "1.0"
-  tags: ["refactor", "PR", "diff", "code-quality"]
+  tags: "refactor pull-request diff code-quality"
 ---
 
 # Refactor to Target
