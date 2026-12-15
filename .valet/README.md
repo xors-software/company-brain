@@ -1,6 +1,6 @@
 # .valet
 
-Content that an agent platform syncs from this repository into agent memory. A platform such as Reeve reads this folder when this repository is a content source with the memories kind turned on.
+Content that an agent platform syncs from this repository into agent memory. A platform such as XORS Brain reads this folder when this repository is a content source with the memories kind turned on.
 
 Do not rename this folder. A running server reads this path.
 

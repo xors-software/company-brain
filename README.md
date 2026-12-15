@@ -43,13 +43,13 @@ To use a skill in one project only, copy its folder into that project's `.claude
 
 Any agent that loads Agent Skills can use these folders. Copy the folders under `skills/` to the folder where your agent reads skills. Your agent's documentation gives that path.
 
-An agent platform that syncs skill sources, such as Reeve, can add this repository as a source. It then syncs every `SKILL.md` it finds.
+An agent platform that syncs skill sources, such as XORS Brain, can add this repository as a source. It then syncs every `SKILL.md` it finds.
 
 ## Principles
 
 `.valet/memory/principles/` holds principles: short rules that guide open-ended work, such as "remove before you build" or "test what users can observe". Each file is plain Markdown with frontmatter, so you can read them directly or give them to an agent. See `.valet/README.md` for the format.
 
-A platform that syncs memories from a source, such as Reeve, can list each principle in every assistant's prompt. An agent then reads a principle before it follows it.
+A platform that syncs memories from a source, such as XORS Brain, can list each principle in every assistant's prompt. An agent then reads a principle before it follows it.
 
 Do not rename the `.valet/` folder. A running server reads principles from that path.
 
